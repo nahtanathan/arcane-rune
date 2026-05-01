@@ -1,0 +1,11 @@
+node_modules/
+apps/*/node_modules/
+
+dist/
+apps/*/dist/
+storybook-static/
+apps/*/storybook-static/
+
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

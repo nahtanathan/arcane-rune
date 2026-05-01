@@ -1,0 +1,108 @@
+.boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.boot-overlay-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+.boot-overlay-card {
+  position: relative;
+  z-index: 1;
+  width: min(540px, 92vw);
+  padding: 28px;
+  border: 1px solid rgb(249 250 251 / 16%);
+  border-radius: 14px;
+  background: rgb(12 10 19 / 94%);
+  box-shadow: 0 24px 70px rgb(0 0 0 / 52%);
+  color: #f9fafb;
+}
+
+.boot-overlay-title {
+  margin: 0;
+  font-size: 30px;
+}
+
+.boot-overlay-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.boot-overlay-title-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.boot-overlay-subtitle {
+  margin: 10px 0 16px;
+  color: rgb(249 250 251 / 75%);
+}
+
+.boot-overlay-progress {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 12%);
+  overflow: hidden;
+}
+
+.boot-overlay-spinner {
+  display: grid;
+  place-items: center;
+  margin: 10px 0 12px;
+}
+
+.boot-overlay-spinner-frame {
+  width: 52px;
+  height: 52px;
+  animation: overlay-spin 1.2s linear infinite;
+}
+
+@keyframes overlay-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.boot-overlay-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #a855f7, #22d3ee);
+  transition: width 160ms ease-out;
+}
+
+.boot-overlay-progress-text {
+  margin-top: 8px;
+  font-size: 13px;
+  color: rgb(249 250 251 / 82%);
+}
+
+.boot-overlay-failure {
+  margin-top: 12px;
+  color: #fda4af;
+}
+
+.boot-overlay-button {
+  margin-top: 14px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  background: #fbbf24;
+  color: #1f2937;
+  font-weight: 700;
+}

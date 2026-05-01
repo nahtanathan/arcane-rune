@@ -1,0 +1,81 @@
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #f9fafb;
+}
+
+.splash-screen-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.54;
+}
+
+.splash-screen-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.splash-screen-logo-primary {
+  width: min(60vw, 760px);
+  max-height: 220px;
+  object-fit: contain;
+}
+
+.splash-screen-logo-compact {
+  display: none;
+  width: min(32vw, 160px);
+  max-height: 120px;
+  object-fit: contain;
+}
+
+.splash-screen-legal-wrap {
+  position: relative;
+  margin-top: 8px;
+}
+
+.splash-screen-legal-bg {
+  width: min(65vw, 420px);
+  opacity: 0.55;
+}
+
+.splash-screen-legal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgb(249 250 251 / 76%);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+
+.splash-screen-tip {
+  margin-top: 10px;
+  color: rgb(251 191 36 / 95%);
+  font-size: 13px;
+}
+
+.splash-screen-cta {
+  width: 112px;
+  opacity: 0.72;
+}
+
+@media (width <= 760px) {
+  .splash-screen-logo-primary {
+    display: none;
+  }
+
+  .splash-screen-logo-compact {
+    display: block;
+  }
+}

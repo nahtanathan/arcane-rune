@@ -1,0 +1,267 @@
+/**
+ * BonusPopup — flat 2D panel, gold trim (HUD spin tone), purple gems.
+ * Display-only; all values from show/update/events.
+ */
+
+:root {
+  --bp-gold: #d8b361;
+  --bp-gold-dark: #7a5a24;
+  --bp-panel: #2a1f38;
+  --bp-panel-inner: #23182e;
+  --bp-ink: #0b0a0f;
+  --bp-text: #f8efcf;
+  --bp-text-muted: #e8d59a;
+  --bp-gem: #a855f7;
+  --bp-gem-edge: #4c1d95;
+}
+
+.bonus-popup-root {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 24px);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.bonus-popup-root.bp-visible {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Backdrop: dark overlay; clicks do not close (display-only) */
+.bonus-popup-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(8 6 14 / 72%);
+  /* Blocks clicks to the game; does not close the modal (no handler). */
+  pointer-events: auto;
+}
+
+.bonus-popup-panel-wrap {
+  position: relative;
+  z-index: 1;
+  transform: scale(0.88);
+  opacity: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.22s ease;
+}
+
+.bonus-popup-root.bp-visible .bonus-popup-panel-wrap {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.bonus-popup-root.bp-bounce .bonus-popup-panel-wrap {
+  animation: bp-bounce-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes bp-bounce-in {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.bonus-popup-panel {
+  position: relative;
+  box-sizing: border-box;
+  width: min(92vw, 420px);
+  max-width: 100%;
+  padding: clamp(14px, 2.4vw, 22px) clamp(16px, 3vw, 28px);
+  border: 4px solid var(--bp-ink);
+  border-radius: 16px;
+  background: var(--bp-panel-inner);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 6%),
+    inset 0 -3px 0 rgb(0 0 0 / 35%),
+    0 0 0 3px var(--bp-gold),
+    0 6px 0 var(--bp-ink);
+  outline: 2px solid var(--bp-gold-dark);
+  outline-offset: 1px;
+}
+
+/* Gold inner frame line */
+.bonus-popup-panel::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px solid var(--bp-gold);
+  border-radius: 10px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.bonus-popup-gem {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--bp-gem);
+  border: 2px solid var(--bp-ink);
+  border-radius: 2px;
+  transform: rotate(45deg);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%);
+  z-index: 2;
+}
+
+.bonus-popup-gem--tl {
+  top: 5px;
+  left: 5px;
+}
+.bonus-popup-gem--tr {
+  top: 5px;
+  right: 5px;
+}
+.bonus-popup-gem--bl {
+  bottom: 5px;
+  left: 5px;
+}
+.bonus-popup-gem--br {
+  bottom: 5px;
+  right: 5px;
+}
+
+.bonus-popup-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 10px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(0.95rem, 2.1vw, 1.15rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--bp-text-muted);
+  text-shadow:
+    2px 0 0 var(--bp-ink),
+    -2px 0 0 var(--bp-ink),
+    0 2px 0 var(--bp-ink),
+    0 -2px 0 var(--bp-ink),
+    1px 1px 0 var(--bp-ink);
+}
+
+.bonus-popup-rule {
+  position: relative;
+  z-index: 1;
+  height: 0;
+  margin: 8px 0 12px;
+  border: none;
+  border-top: 3px solid var(--bp-ink);
+  box-shadow: 0 1px 0 var(--bp-gold-dark);
+}
+
+.bonus-popup-rows {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.bonus-popup-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(0.85rem, 1.9vw, 1rem);
+  font-weight: 700;
+  color: var(--bp-text);
+  text-shadow:
+    1px 0 0 var(--bp-ink),
+    -1px 0 0 var(--bp-ink),
+    0 1px 0 var(--bp-ink),
+    0 -1px 0 var(--bp-ink);
+}
+
+.bonus-popup-label {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bp-text-muted);
+}
+
+.bonus-popup-value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 5ch;
+}
+
+.bonus-popup-value--accent {
+  color: #fde68a;
+  font-weight: 900;
+}
+
+.bonus-popup-actions {
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+}
+
+.bonus-popup-btn {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border: 4px solid var(--bp-ink);
+  border-radius: 12px;
+  background: var(--bp-panel);
+  color: var(--bp-text-muted);
+  font-family: inherit;
+  font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    0 0 0 2px var(--bp-gold),
+    0 5px 0 var(--bp-ink);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.12s ease;
+}
+
+.bonus-popup-btn:hover {
+  transform: scale(1.03);
+  filter: brightness(1.06);
+}
+
+.bonus-popup-btn:active {
+  transform: scale(0.97);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 6%),
+    0 0 0 2px var(--bp-gold),
+    0 2px 0 var(--bp-ink);
+}
+
+.bonus-popup-btn:focus-visible {
+  outline: 3px solid var(--bp-gem);
+  outline-offset: 3px;
+}
+
+.bonus-popup-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  filter: grayscale(0.2);
+}
