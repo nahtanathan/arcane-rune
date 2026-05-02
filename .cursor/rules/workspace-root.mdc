@@ -1,0 +1,16 @@
+---
+description: Canonical Cursor workspace and repo boundary for Arcane Rune
+alwaysApply: true
+---
+
+# Workspace root
+
+- **Primary codebase**: `c:\Users\stream\Downloads\arcane-rune` (this repository).
+- **Game client**: `apps/game-frontend`.
+- **Local dev**: `Start-Arcane-Rune.cmd` or `pnpm -C apps/game-frontend dev`.
+
+Do **not** assume or edit a parallel tree named `frontend-config` unless the user explicitly asks to reconcile or migrate from it. Prefer all changes under this arcane-rune workspace.
+
+**New chat context line** (if the workspace root is unclear):
+
+Workspace root: `c:\Users\stream\Downloads\arcane-rune`. Game client is `apps/game-frontend`. Dev: `Start-Arcane-Rune.cmd`. Canonical repo—not `frontend-config`.
