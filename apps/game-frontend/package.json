@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "test": "vitest run",
-    "test:contracts": "vitest run src/game/roundPayloadValidation.test.ts src/services/stakeEngine/mapPlayToExternalPayload.test.ts",
+    "test:contracts": "vitest run src/game/roundPayloadValidation.test.ts src/services/stakeEngine/mapPlayToExternalPayload.test.ts src/services/stakeEngine/carrotToArcaneEvents.test.ts",
     "build": "pnpm run typecheck && vite build",
     "build:prod": "pnpm run build && pnpm run check:bundle",
     "release:gate": "pnpm run typecheck && pnpm run test && pnpm run test:contracts && pnpm run build:prod",

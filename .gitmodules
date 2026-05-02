@@ -1,0 +1,3 @@
+[submodule "math/vendor/math-sdk"]
+	path = math/vendor/math-sdk
+	url = https://github.com/StakeEngine/math-sdk.git

@@ -250,7 +250,9 @@ export function StakeEngineSession({
           previous ? { ...previous, balance: playBody.balance.amount } : previous,
         );
 
-        const mapped = mapStakePlayResponseToExternalPayload(playBody);
+        const mapped = mapStakePlayResponseToExternalPayload(playBody, {
+          betAmount: input.betAmount,
+        });
         if (!mapped) {
           throw new Error(
             'RGS /wallet/play response did not contain round.events (or nested state.events) for this frontend.',

@@ -58,4 +58,33 @@ describe('mapStakePlayResponseToExternalPayload', () => {
     };
     expect(mapStakePlayResponseToExternalPayload(body)).toBeNull();
   });
+
+  it('normalizes Carrot reveal + finalWin into native events when betAmount is provided', () => {
+    const play = [
+      'L3,H3,L3,H2,L1',
+      'L3,H4,L3,H4,L1',
+      'H4,H4,H3,H4,H1',
+      'H4,H2,H3,L2,L1',
+      'H1,H1,L1,L2,L1',
+    ].map((row) => row.split(','));
+    const padCol = (cells: string[]) => [{ name: 'L1' }, ...cells.map((s) => ({ name: s })), { name: 'L2' }];
+    const board = play[0]!.map((_, col) => padCol(play.map((r) => r[col]!)));
+    const body: WalletPlayResponseBody = {
+      balance,
+      round: {
+        id: 'round-c1',
+        events: [
+          { type: 'reveal', board },
+          { type: 'finalWin', amount: 0 },
+        ],
+      },
+    };
+    const mapped = mapStakePlayResponseToExternalPayload(body, { betAmount: 200_000 });
+    expect(mapped).not.toBeNull();
+    expect(mapped!.events[0]).toEqual(
+      expect.objectContaining({ type: 'ROUND_START', data: { roundId: 'round-c1', betAmount: 200_000 } }),
+    );
+    expect(mapped!.events[1]?.type).toBe('BOARD_REVEAL');
+    expect(mapped!.events[mapped!.events.length - 1]?.type).toBe('ROUND_END');
+  });
 });

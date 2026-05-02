@@ -1,5 +1,14 @@
 export { buildGameSessionFromWallet } from './sessionMapping';
-export { mapStakePlayResponseToExternalPayload } from './mapPlayToExternalPayload';
+export {
+  mapStakePlayResponseToExternalPayload,
+  type MapStakePlayToExternalOptions,
+} from './mapPlayToExternalPayload';
+export {
+  convertCarrotBookEventsToArcane,
+  isCarrotBookEventList,
+  normalizeStakeRoundEvents,
+  type CarrotConversionContext,
+} from './carrotToArcaneEvents';
 export { parseStakeLaunchParams, normalizeRgsBaseUrl } from './stakeLaunchParams';
 export type { StakeLaunchContext } from './stakeLaunchParams';
 export { StakeWalletClient } from './stakeWalletClient';

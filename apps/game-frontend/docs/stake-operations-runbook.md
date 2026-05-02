@@ -1,7 +1,7 @@
 # Stake Operations Runbook
 
 ## Purpose
-This runbook covers launch-time and incident-time operations for the Stake Engine integration path.
+This runbook covers launch-time and incident-time operations for the Stake Engine integration path. For building and uploading Carrot math files, see [stake-math-handoff.md](./stake-math-handoff.md).
 
 ## Required Launch Inputs
 - `sessionID` query param from host platform.

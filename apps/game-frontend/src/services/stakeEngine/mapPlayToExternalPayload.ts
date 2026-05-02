@@ -1,27 +1,27 @@
-import type { GameEvent } from '../../game/eventTypes';
 import type { ExternalRoundPayload } from '../../game/roundProvider';
 import type { WalletPlayResponseBody } from './stakeWalletClient';
+import { normalizeStakeRoundEvents } from './carrotToArcaneEvents';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function extractEventArray(round: Record<string, unknown>): readonly GameEvent[] | null {
+function extractEventArray(round: Record<string, unknown>): readonly unknown[] | null {
   const direct = round.events;
   if (Array.isArray(direct) && direct.length > 0) {
-    return direct as GameEvent[];
+    return direct;
   }
   const state = round.state;
   if (isRecord(state)) {
     const stEv = state.events;
     if (Array.isArray(stEv) && stEv.length > 0) {
-      return stEv as GameEvent[];
+      return stEv;
     }
     const frontend = state.frontend;
     if (isRecord(frontend)) {
       const fev = frontend.events;
       if (Array.isArray(fev) && fev.length > 0) {
-        return fev as GameEvent[];
+        return fev;
       }
     }
   }
@@ -38,24 +38,35 @@ function resolveRoundId(round: Record<string, unknown>): string {
   return '';
 }
 
+export interface MapStakePlayToExternalOptions {
+  /** Passed through when converting Carrot / math-sdk book streams into native events. */
+  readonly betAmount?: number;
+}
+
 /**
  * Maps `/wallet/play` JSON into our `ExternalRoundPayload`.
- * Expects math publication / RGS to expose a linear `GameEvent[]` under `round.events`
+ * Expects math publication / RGS to expose a linear event list under `round.events`
  * or nested under `round.state.events` / `round.state.frontend.events`.
+ * Carrot-shaped streams from the math SDK are normalized into native `GameEvent` values.
  */
-export function mapStakePlayResponseToExternalPayload(body: WalletPlayResponseBody): ExternalRoundPayload | null {
+export function mapStakePlayResponseToExternalPayload(
+  body: WalletPlayResponseBody,
+  options?: MapStakePlayToExternalOptions,
+): ExternalRoundPayload | null {
   const roundUnknown = body.round;
   if (!isRecord(roundUnknown)) {
     return null;
   }
-  const events = extractEventArray(roundUnknown);
-  if (!events || events.length === 0) {
+  const rawEvents = extractEventArray(roundUnknown);
+  if (!rawEvents || rawEvents.length === 0) {
     return null;
   }
   const roundId = resolveRoundId(roundUnknown);
   if (!roundId) {
     return null;
   }
+  const betAmount = options?.betAmount ?? 0;
+  const events = normalizeStakeRoundEvents(rawEvents, { roundId, betAmount });
   return {
     roundId,
     events,

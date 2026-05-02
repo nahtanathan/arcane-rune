@@ -22,6 +22,9 @@
 - [ ] `VITE_TELEMETRY_ENDPOINT` is configured for the target environment.
 - [ ] Performance budget warnings are visible in console when exceeded.
 
+## Stake Math Publication
+- [ ] `math/games/arcane_rune` is synced into `math/vendor/math-sdk` and a full math run produces `library/publish_files/` (see [stake-math-handoff.md](./stake-math-handoff.md)).
+
 ## Stake Session Lifecycle
 - [ ] `wallet/authenticate` succeeds and HUD values map correctly.
 - [ ] Exactly one round is in-flight at any time (no overlapping `wallet/play`).
